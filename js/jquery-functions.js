@@ -33,12 +33,12 @@ $("document").ready(function () {
           })
           .catch((error) => {
             console.error("Failed to fetch all-questions-en.json:", error);
-            // (Error handling)
+
           });
       })
       .catch((error) => {
         console.error("Failed to fetch all-questions:", error);
-        // (Error handling)
+
       });
   }
 
@@ -57,12 +57,12 @@ $("document").ready(function () {
           })
           .catch((error) => {
             console.error("Failed to fetch cpsv-en:", error);
-            // (Error handling)
+
           });
       })
       .catch((error) => {
         console.error("Failed to fetch cpsv:", error);
-        // (Error handling)
+
       });
   }
 
@@ -82,34 +82,31 @@ $("document").ready(function () {
           })
           .catch((error) => {
             console.error("Failed to fetch faq-en:", error);
-            // (Error handling)
           });
       })
       .catch((error) => {
         console.error("Failed to fetch faq:", error);
-        // (Error handling)
       });
   }
 
-  // *** ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ! ***
-  // Αυτή η συνάρτηση διαβάζει πλέον τη σωστή δομή PublicService
+
+
   function getEvidencesById(id) {
     var selectedEvidencesData;
     currentLanguage === "greek"
       ? (selectedEvidencesData = all_evidences)
       : (selectedEvidencesData = all_evidences_en);
 
-    // 1. Βρίσκουμε το σωστό αντικείμενο από τη λίστα 'evidence'
+    // Βρίσκουμε το σωστό αντικείμενο από τη λίστα 'evidence'
     var selectedEvidence = selectedEvidencesData.PublicService.evidence.find(
       (evidence) => evidence.id === id
     );
 
     if (selectedEvidence) {
-      // 2. Κάνουμε loop μέσα στη λίστα 'evs' που περιέχει
       const evidenceListElement = document.getElementById("evidences");
       selectedEvidence.evs.forEach((evsItem) => {
         const listItem = document.createElement("li");
-        // 3. Εμφανίζουμε τον τίτλο και την περιγραφή
+        // Εμφανίζουμε τον τίτλο και την περιγραφή
         listItem.innerHTML = `<b>${evsItem.title}:</b> ${evsItem.description}`;
         evidenceListElement.appendChild(listItem);
       });
